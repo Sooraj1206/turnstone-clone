@@ -1,0 +1,11 @@
+.env
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/chroma/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/

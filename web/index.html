@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Turnstone Clone</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>🪨 Turnstone</h1>
+      <p class="subtitle">local-first second brain</p>
+
+      <section>
+        <h2>Agent</h2>
+        <select id="role-select"></select>
+      </section>
+
+      <section>
+        <h2>Watched folders</h2>
+        <div class="row">
+          <input id="folder-input" type="text" placeholder="/path/to/folder" />
+          <button id="add-folder-btn">Add</button>
+        </div>
+        <ul id="folder-list" class="list"></ul>
+        <button id="reindex-btn" class="secondary">Reindex now</button>
+        <p id="reindex-status" class="status"></p>
+      </section>
+
+      <section>
+        <h2>Indexed files (<span id="file-count">0</span>)</h2>
+        <ul id="file-list" class="list scrollable"></ul>
+      </section>
+
+      <section>
+        <h2>Memory</h2>
+        <button id="build-memory-btn" class="secondary">Build memory from indexed files</button>
+        <p id="memory-status" class="status"></p>
+        <ul id="memory-list" class="list scrollable"></ul>
+      </section>
+    </aside>
+
+    <main class="chat">
+      <div id="messages" class="messages"></div>
+      <div class="composer">
+        <input id="message-input" type="text" placeholder="Ask your agent..." />
+        <button id="send-btn">Send</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
