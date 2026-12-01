@@ -54,11 +54,7 @@ def index_file(path: str) -> int:
     if not is_supported(path):
         return 0
 
-    try:
-        docs = _load(path)
-    except Exception:
-        logger.exception("Failed to load %s — skipping", path)
-        return 0
+    docs = _load(path)
 
     for doc in docs:
         doc.metadata["source"] = path
@@ -102,13 +98,13 @@ def full_reindex() -> dict:
                 if not is_supported(path):
                     continue
 
-                existing = db.get_indexed_file(path)
-                mtime = os.path.getmtime(path)
-                if existing and existing["last_modified"] >= mtime:
-                    skipped += 1
-                    continue
-
                 try:
+                    existing = db.get_indexed_file(path)
+                    mtime = os.path.getmtime(path)
+                    if existing and existing["last_modified"] >= mtime:
+                        skipped += 1
+                        continue
+
                     index_file(path)
                     indexed += 1
                 except Exception:

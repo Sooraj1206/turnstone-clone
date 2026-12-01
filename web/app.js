@@ -17,7 +17,12 @@ async function api(path, options = {}) {
 async function loadRoles() {
   const roles = await api("/roles");
   const select = document.getElementById("role-select");
-  select.innerHTML = roles.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
+  select.replaceChildren(...roles.map(role => {
+    const option = document.createElement("option");
+    option.value = role.id;
+    option.textContent = role.name;
+    return option;
+  }));
   state.roleId = roles[0]?.id;
   select.addEventListener("change", (e) => {
     state.roleId = e.target.value;
@@ -69,9 +74,24 @@ async function sendMessage() {
 async function loadFolders() {
   const folders = await api("/folders");
   const list = document.getElementById("folder-list");
-  list.innerHTML = folders.map(f => `
-    <li><span>${f}</span><button onclick="removeFolder('${f.replace(/'/g, "\\'")}')">Remove</button></li>
-  `).join("") || "<li>No folders watched yet</li>";
+  list.replaceChildren();
+  if (!folders.length) {
+    const empty = document.createElement("li");
+    empty.textContent = "No folders watched yet";
+    list.appendChild(empty);
+    return;
+  }
+
+  for (const path of folders) {
+    const item = document.createElement("li");
+    const label = document.createElement("span");
+    label.textContent = path;
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", () => removeFolder(path));
+    item.append(label, removeButton);
+    list.appendChild(item);
+  }
 }
 
 async function addFolder() {
@@ -99,7 +119,23 @@ async function loadFiles() {
   const files = await api("/files");
   document.getElementById("file-count").textContent = files.length;
   const list = document.getElementById("file-list");
-  list.innerHTML = files.map(f => `<li><span>${f.path}</span><span>${f.chunk_count} chunks</span></li>`).join("");
+  list.replaceChildren();
+  if (!files.length) {
+    const empty = document.createElement("li");
+    empty.textContent = "No files indexed yet";
+    list.appendChild(empty);
+    return;
+  }
+
+  for (const file of files) {
+    const item = document.createElement("li");
+    const path = document.createElement("span");
+    path.textContent = file.path;
+    const count = document.createElement("span");
+    count.textContent = `${file.chunk_count} chunks`;
+    item.append(path, count);
+    list.appendChild(item);
+  }
 }
 
 async function reindex() {
@@ -119,8 +155,21 @@ async function reindex() {
 async function loadMemories() {
   const memories = await api("/memories");
   const list = document.getElementById("memory-list");
-  list.innerHTML = memories.map(m => `<li><span>[${m.category}] ${m.content}</span></li>`).join("")
-    || "<li>No memories built yet</li>";
+  list.replaceChildren();
+  if (!memories.length) {
+    const empty = document.createElement("li");
+    empty.textContent = "No memories built yet";
+    list.appendChild(empty);
+    return;
+  }
+
+  for (const memory of memories) {
+    const item = document.createElement("li");
+    const content = document.createElement("span");
+    content.textContent = `[${memory.category}] ${memory.content}`;
+    item.appendChild(content);
+    list.appendChild(item);
+  }
 }
 
 async function buildMemory() {

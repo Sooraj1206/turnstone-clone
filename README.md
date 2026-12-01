@@ -86,6 +86,13 @@ tests/                      # fully mocked, run offline
    ```bash
    pytest -v
    ```
+8. **Run browser end-to-end tests:** install the Playwright browser once, then run:
+  ```bash
+  python -m playwright install chromium
+  pytest -v tests/playwright_e2e.py
+  ```
+  The E2E test starts an isolated local server and mocks AI-dependent API
+  responses, so it does not require Ollama or modify the normal app database.
 
 ## Design decisions
 

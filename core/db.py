@@ -144,7 +144,7 @@ def add_chat_message(role_id: str, speaker: str, content: str) -> None:
 def get_chat_history(role_id: str, limit: int = 20) -> list[sqlite3.Row]:
     with _conn() as conn:
         rows = conn.execute(
-            "SELECT * FROM chat_history WHERE role_id = ? ORDER BY created_at DESC LIMIT ?",
+            "SELECT * FROM chat_history WHERE role_id = ? ORDER BY created_at DESC, id DESC LIMIT ?",
             (role_id, limit),
         ).fetchall()
         return list(reversed(rows))
